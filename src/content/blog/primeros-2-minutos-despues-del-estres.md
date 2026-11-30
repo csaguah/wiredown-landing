@@ -5,8 +5,8 @@ slug: "primeros-2-minutos-despues-del-estres"
 description: "Qué pasa en tu cuerpo después de una discusión, una mala noticia o un correo tenso, por qué los minutos siguientes deciden si esa tensión se queda, y una acción de respiración respaldada por un ensayo clínico."
 seoTitle: "Cómo bajar el estrés en el momento: los primeros 2 minutos"
 seoDescription: "Qué pasa en tu cuerpo después de un momento de estrés, por qué los minutos siguientes importan y una respiración respaldada por un ensayo clínico."
-publishDate: 2026-11-29
-draft: true
+publishDate: 2026-11-30
+draft: false
 author: "Wire Down"
 category: "regulacion-nerviosa"
 tags: ["estrés", "tensión muscular", "suspiro cíclico", "respiración", "sistema nervioso autónomo", "carga alostática", "regulación nerviosa"]
@@ -22,7 +22,7 @@ targetAudience: "Mujeres de 40 y más que notan que los momentos de estrés del 
 primaryCta: "hacer_test"
 
 # Capa 3 · Salud (gate YMYL)
-citationsVerified: false
+citationsVerified: true
 ---
 
 Una conversación tensa a media mañana. Cortas la llamada, respiras hondo y sigues con lo tuyo. Ya pasó. Pero a las seis de la tarde tienes el cuello duro, la mandíbula cansada y un dolor de cabeza que no estaba en la mañana.
@@ -47,7 +47,7 @@ Activarse no es el problema. El problema es no volver.
 
 Y hay dos cosas muy comunes que impiden volver. La primera: el cuerpo no recibe ninguna señal de que el peligro pasó. Sigue tenso, respirando corto, y esa misma tensión le confirma al sistema nervioso que la alerta sigue vigente. La segunda: la mente repite la escena. Cada vez que vuelves a pensar en lo que te dijeron o en lo que debiste responder, el cuerpo reacciona de nuevo, casi con la misma intensidad.
 
-Un momento de estrés aislado no deja huella. Pero un día con cinco o seis de estos picos, sin ningún regreso entre uno y otro, termina como tensión acumulada en el cuello, la mandíbula o la espalda baja. Si quieres entender por qué siempre aparece en los mismos lugares, en [Dónde se acumula la tensión por estrés](/blog/donde-guarda-tu-cuerpo-el-estres/) explicamos cada zona.
+Un momento de estrés aislado no deja huella. Pero un día con cinco o seis de estos picos, sin ningún regreso entre uno y otro, termina como tensión acumulada en el cuello, la mandíbula o la espalda baja. Si quieres entender por qué siempre aparece en los mismos lugares, en «Dónde se acumula la tensión por estrés», nuestro próximo artículo, explicamos cada zona.
 
 ## Por qué empezar por la exhalación
 
@@ -115,7 +115,6 @@ Salir de ese estado de fondo es un trabajo distinto: no basta con una acción pu
 
 ## Para seguir
 
-- [Dónde se acumula la tensión por estrés](/blog/donde-guarda-tu-cuerpo-el-estres/): las cinco zonas donde suele instalarse y por qué.
 - [Sistema nervioso en modo supervivencia](/blog/sistema-nervioso-modo-supervivencia/): cuando la alerta deja de ser un momento y se vuelve un estado.
 
 Tu cuerpo no está roto. Solo está pidiendo una señal de seguridad.
