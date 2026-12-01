@@ -6,7 +6,7 @@ description: "Por qué el estrés se instala en el cuello, la mandíbula, el dia
 seoTitle: "Dónde se acumula la tensión por estrés: 5 zonas del cuerpo"
 seoDescription: "Por qué el estrés se instala en cuello, mandíbula, diafragma, psoas y espalda baja, y por qué masajear o estirar no siempre alcanza."
 publishDate: 2026-12-06
-draft: true
+draft: false
 author: "Wire Down"
 category: "cuerpo-y-estres"
 tags: ["tensión muscular", "estrés", "trapecios", "bruxismo", "diafragma", "psoas", "dolor lumbar", "somática"]
@@ -22,7 +22,7 @@ targetAudience: "Mujeres de 40 y más con tensión recurrente en cuello, mandíb
 primaryCta: "hacer_test"
 
 # Capa 3 · Salud (gate YMYL)
-citationsVerified: false
+citationsVerified: true
 ---
 
 Siempre es el mismo lugar. Para algunas personas es el cuello, que al final del día parece de piedra. Para otras, la mandíbula, que amanece cansada como si hubiera masticado toda la noche. O la espalda baja, que se queja sin que hayas levantado nada pesado.
@@ -54,7 +54,7 @@ La segunda capa es la respiración. Cuando respiras de forma alta y superficial,
 
 ## 2. Mandíbula
 
-Apretar los dientes es una de las expresiones corporales más directas de la tensión. El consenso internacional de expertos define el **bruxismo** como una actividad repetitiva de los músculos masticatorios, que puede consistir en apretar o rechinar los dientes, o en tensar o empujar la mandíbula, y distingue dos formas: el bruxismo del sueño y el bruxismo de vigilia (Lobbezoo et al., 2018).
+Apretar los dientes es una de las expresiones corporales más directas de la tensión. El consenso internacional de expertos distingue dos formas de **bruxismo**: el del sueño y el de vigilia. El de vigilia consiste en mantener los dientes en contacto, de manera repetida o sostenida, o en tensar o empujar la mandíbula. Los mismos expertos aclaran que, en personas sanas, el bruxismo no se considera un trastorno, sino una conducta que puede aumentar el riesgo de algunas molestias (Lobbezoo et al., 2018).
 
 El de vigilia es el que más se pasa por alto. No siempre implica rechinar: muchas veces es simplemente mantener los dientes en contacto, o la mandíbula firme, mientras te concentras, manejas o lees algo que te preocupa. Como no hace ruido, puedes llevar años haciéndolo sin saberlo.
 
@@ -115,6 +115,7 @@ La tensión por estrés es muy frecuente, pero no toda tensión o dolor en estas
 ## Para seguir
 
 - [Sistema nervioso en modo supervivencia](/blog/sistema-nervioso-modo-supervivencia/): por qué la alerta de fondo no se apaga sola.
+- [Los primeros 2 minutos después de un momento de estrés](/blog/primeros-2-minutos-despues-del-estres/): qué hacer justo después de un mal momento para que la tensión no se quede en el cuerpo.
 - [Test orientativo](/test/): 10 preguntas para reconocer cómo se expresa el estrés en tu cuerpo y por dónde empezar. Es orientativo, no es un diagnóstico.
 
 Tu cuerpo no está roto. Solo está pidiendo una señal de seguridad.

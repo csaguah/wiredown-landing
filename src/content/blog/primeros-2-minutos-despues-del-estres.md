@@ -47,7 +47,7 @@ Activarse no es el problema. El problema es no volver.
 
 Y hay dos cosas muy comunes que impiden volver. La primera: el cuerpo no recibe ninguna señal de que el peligro pasó. Sigue tenso, respirando corto, y esa misma tensión le confirma al sistema nervioso que la alerta sigue vigente. La segunda: la mente repite la escena. Cada vez que vuelves a pensar en lo que te dijeron o en lo que debiste responder, el cuerpo reacciona de nuevo, casi con la misma intensidad.
 
-Un momento de estrés aislado no deja huella. Pero un día con cinco o seis de estos picos, sin ningún regreso entre uno y otro, termina como tensión acumulada en el cuello, la mandíbula o la espalda baja. Si quieres entender por qué siempre aparece en los mismos lugares, en «Dónde se acumula la tensión por estrés», nuestro próximo artículo, explicamos cada zona.
+Un momento de estrés aislado no deja huella. Pero un día con cinco o seis de estos picos, sin ningún regreso entre uno y otro, termina como tensión acumulada en el cuello, la mandíbula o la espalda baja. Si quieres entender por qué siempre aparece en los mismos lugares, en [Dónde se acumula la tensión por estrés](/blog/donde-guarda-tu-cuerpo-el-estres/) explicamos cada zona.
 
 ## Por qué empezar por la exhalación
 
@@ -115,6 +115,7 @@ Salir de ese estado de fondo es un trabajo distinto: no basta con una acción pu
 
 ## Para seguir
 
+- [Dónde se acumula la tensión por estrés](/blog/donde-guarda-tu-cuerpo-el-estres/): las cinco zonas donde suele instalarse y por qué.
 - [Sistema nervioso en modo supervivencia](/blog/sistema-nervioso-modo-supervivencia/): cuando la alerta deja de ser un momento y se vuelve un estado.
 
 Tu cuerpo no está roto. Solo está pidiendo una señal de seguridad.
