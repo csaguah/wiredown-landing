@@ -75,13 +75,26 @@ test('rewriteBlogLinks: publicado → enlace; existe sin publicar → texto; ine
   const html = '<p><a href="/blog/a/">A</a>, <a href="/blog/b/">la <em>B</em></a>, <a href="/test/">test</a>, ' +
     '<a href="/blog/categoria/regulacion-nerviosa/">RN</a>, <a href="/blog/categoria/cuerpo-y-estres/">CE</a>, <a href="/blog/">Blog</a></p>';
   assert.equal(R.rewriteBlogLinks(html, ctx),
-    '<p><a href="/blog/a/">A</a>, la <em>B</em>, <a href="/test/">test</a>, ' +
+    '<p><a href="/blog/a/">A</a>, <em>la <em>B</em></em>, <a href="/test/">test</a>, ' +
     '<a href="/blog/categoria/regulacion-nerviosa/">RN</a>, CE, <a href="/blog/">Blog</a></p>');
   assert.equal(R.rewriteBlogLinks('<a href="/blog/">Blog</a>', { ...ctx, published: new Set() }), 'Blog', 'sin publicados, /blog/ no existe');
-  assert.equal(R.rewriteBlogLinks('<a href="https://wire-down.com/blog/b/#x">B</a>', ctx), 'B');
+  assert.equal(R.rewriteBlogLinks('<a href="https://wire-down.com/blog/b/#x">B</a>', ctx), '<em>B</em>');
   assert.throws(() => R.rewriteBlogLinks('<a href="/blog/c/">C</a>', ctx), /no existe en src\/content\/blog/);
   assert.throws(() => R.rewriteBlogLinks('<a href="/blog/a">A</a>', ctx), /barra final/);
   assert.throws(() => R.rewriteBlogLinks('<a href="/blog/categoria/otra/">X</a>', ctx), /categoría que no existe/);
+});
+
+test('rewriteBlogLinks: el título de un artículo no publicado queda en cursiva; /blog/ y categorías, sin cursiva', () => {
+  const ctx = {
+    from: 'x.md', exists: new Set(['a', 'b']), published: new Set(['a']),
+    categories: new Set(), allCategories: new Set(['cuerpo-y-estres']),
+  };
+  assert.equal(
+    R.rewriteBlogLinks('<p>…en <a href="/blog/b/">Dónde se acumula la tensión por estrés</a> explicamos cada zona.</p>', ctx),
+    '<p>…en <em>Dónde se acumula la tensión por estrés</em> explicamos cada zona.</p>');
+  assert.equal(R.rewriteBlogLinks('<a href="/blog/a/">A</a>', ctx), '<a href="/blog/a/">A</a>', 'publicado: enlace sin cambios ni <em>');
+  assert.equal(R.rewriteBlogLinks('<a href="/blog/categoria/cuerpo-y-estres/">CE</a>', ctx), 'CE', 'categoría vacía: texto sin <em>');
+  assert.equal(R.rewriteBlogLinks('<a href="/blog/">Blog</a>', { ...ctx, published: new Set() }), 'Blog', '/blog/ sin publicados: texto sin <em>');
 });
 
 test('tagTestLinks: enlaces a /test/ del texto con data-cta hacer_test / articulo_texto; los demás intactos', () => {
@@ -488,7 +501,7 @@ test('enlaces a /test/ en el texto del artículo llevan data-cta articulo_texto;
 test('enlaces a artículos no publicados se muestran como texto; a publicados, como enlace', () => {
   const html = ok('blog/publicado-test/index.html');
   assert.ok(html.includes('<a href="/blog/checkout-test/">otro publicado</a>'));
-  assert.ok(html.includes(' y a un borrador.'));
+  assert.ok(html.includes(' y a <em>un borrador</em>.'), 'no publicado → texto en cursiva');
   assert.ok(!html.includes('href="/blog/borrador-test/"'));
   assert.ok(html.includes('enlace a la categoría sin artículos.'), 'categoría sin publicados → texto');
   assert.ok(!html.includes('href="/blog/categoria/cuerpo-y-estres/"'));

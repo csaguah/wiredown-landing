@@ -33,8 +33,8 @@ const BLOG_LINK = /<a\s+href="(?:https:\/\/wire-down\.com)?(\/blog\/[^"#]*)(#[^"
 /**
  * Enlaces internos al blog dentro del HTML de un artículo.
  * - /blog/<slug>/ de un artículo publicado → se deja igual.
- * - /blog/<slug>/ de un artículo que existe pero no está publicado → solo el texto, sin enlace.
- *   Se activa solo en el primer build después de que el destino se publique.
+ * - /blog/<slug>/ de un artículo que existe pero no está publicado → solo el texto, sin enlace y en
+ *   <em> (se lee como título). Se activa solo en el primer build después de que el destino se publique.
  * - /blog/ y /blog/categoria/<c>/ → enlace solo si esa página existe (hay artículos publicados).
  * - Cualquier otra ruta /blog/… (slug inexistente, sin barra final) → error: el build falla.
  *
@@ -53,7 +53,8 @@ export function rewriteBlogLinks(html, { from, exists, published, categories, al
       live = categories.has(m[1]);
     } else if ((m = route.match(/^\/blog\/([a-z0-9-]+)\/$/))) {
       if (!exists.has(m[1])) throw new Error(`${from}: enlace a un artículo que no existe en src/content/blog/: ${route}`);
-      live = published.has(m[1]);
+      // Artículo no publicado: el texto del enlace suele ser su título; en cursiva se lee como tal.
+      return published.has(m[1]) ? whole : `<em>${text}</em>`;
     } else {
       throw new Error(`${from}: ruta de blog inválida ${route} (¿falta la barra final?)`);
     }
