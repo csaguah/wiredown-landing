@@ -236,7 +236,7 @@ test('producción (dist/): solo se generan los artículos publicados hoy; la hom
   }
   // Ningún enlace de la home apunta a un artículo no publicado.
   for (const a of arts.filter(x => !x.published)) assert.ok(!home.includes(`href="/blog/${a.slug}/"`), `${a.slug} enlazado desde la home`);
-  for (const f of ['test/index.html', 'gracias.html', 'privacidad.html', '404.html']) {
+  for (const f of ['test/index.html', 'gracias.html', 'privacidad.html', 'eliminacion-de-datos/index.html', '404.html']) {
     assert.ok(!/href="[^"]*\/blog/.test(fs.readFileSync(path.join(DIST, f), 'utf8')), `${f}: enlace al blog`);
   }
 });
@@ -493,6 +493,13 @@ test('enlaces a artículos no publicados se muestran como texto; a publicados, c
   assert.ok(html.includes('enlace a la categoría sin artículos.'), 'categoría sin publicados → texto');
   assert.ok(!html.includes('href="/blog/categoria/cuerpo-y-estres/"'));
   assert.ok(ok('blog/checkout-test/index.html').includes('<a href="/blog/publicado-test/">publicado</a>'));
+});
+
+test('el pie de las páginas del blog enlaza a /eliminacion-de-datos/', () => {
+  for (const f of ['blog/index.html', 'blog/publicado-test/index.html']) {
+    const footer = (ok(f).match(/<footer>[\s\S]*?<\/footer>/) || [''])[0];
+    assert.ok(footer.includes('<a href="/eliminacion-de-datos/">Eliminación de datos</a>'), f);
+  }
 });
 
 test('el enlace se activa solo cuando el destino se publica', () => {
