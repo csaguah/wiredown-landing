@@ -1,0 +1,74 @@
+---
+// /eliminacion-de-datos/: cómo pedir que eliminemos los datos personales. Pública e indexable (está en
+// el sitemap). Misma estética y mismo <head> que /privacidad.html. Enlazada desde el pie de todas las
+// páginas y desde «Tus derechos» (#tus-derechos) en /privacidad.html.
+import ConsentBanner from '../../components/ConsentBanner.astro';
+import SEOHead from '../../components/SEOHead.astro';
+---
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- GTM con Consent Mode v2 (todo denegado por defecto). Va antes de cualquier otro script de medición. -->
+<script is:inline src="/assets/wd-gtm.js"></script>
+<!-- Atribución de ventas: sck, UTM y click ID en los enlaces de checkout (ver el archivo). Sin defer, después de wd-gtm.js. -->
+<script is:inline src="/assets/wd-attribution.js"></script>
+<!-- Eventos al dataLayer (solo con consentimiento de Analítica y con GTM ya cargado). -->
+<script is:inline src="/assets/wd-events.js" defer></script>
+<SEOHead title="Eliminación de datos — Wire Down" description="Cómo pedir que Wire Down elimine tus datos personales: datos de compra, correo y conversaciones con Calma por WhatsApp." path="/eliminacion-de-datos/" />
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/wd-tokens.css">
+<link rel="stylesheet" href="/assets/wd-consent.css">
+<style is:inline>
+body{font-family:Georgia,'Times New Roman',serif;color:#1C2B20;background:#F8F4EE;line-height:1.7;margin:0}
+main{max-width:720px;margin:0 auto;padding:48px 24px 72px}
+h1{color:#2D5A3D;font-size:30px;margin-bottom:4px}
+h2{color:#2D5A3D;font-size:19px;margin:32px 0 8px}
+p,li{font-size:16px}
+.small{color:#5A6B5D;font-size:14px}
+a{color:#3D7A50}
+</style>
+<!-- Meta Pixel — Wire Down (solo con consentimiento de Marketing). Lo usa el aviso de cookies. -->
+<script is:inline src="/assets/wd-pixel.js"></script>
+</head>
+<body>
+<main>
+<h1>Eliminación de datos</h1>
+<p class="small">Última actualización: 1 de diciembre de 2026</p>
+
+<p>Puedes pedirnos en cualquier momento que eliminemos los datos personales que tengamos sobre ti. Aquí te contamos cuáles pueden ser y cómo hacerlo.</p>
+
+<h2>Qué datos podemos tener</h2>
+<ul>
+<li><strong>Compras.</strong> Si compraste la guía, los datos de la compra los gestiona Hotmart, que nos entrega lo necesario para darte acceso al producto y atender tus consultas.</li>
+<li><strong>Correo electrónico.</strong> Si nos lo entregaste, por ejemplo al escribirnos.</li>
+<li><strong>Conversaciones con Calma por WhatsApp.</strong> Si le escribiste a Calma, los mensajes de esa conversación y el número desde el que escribiste.</li>
+</ul>
+
+<h2>Cómo pedir la eliminación</h2>
+<p>Escríbenos a <a href="mailto:soporte@wire-down.com">soporte@wire-down.com</a> desde el correo asociado a tus datos e indica qué quieres eliminar. Si se trata de tus conversaciones con Calma, indícanos el número de WhatsApp desde el que escribiste. Antes de eliminar, podemos pedirte que confirmes que el correo o el número te pertenecen.</p>
+
+<h2>Plazo</h2>
+<p>Respondemos dentro de los plazos que establece la legislación chilena de protección de datos personales.</p>
+
+<h2>Lo que no podemos borrar nosotros</h2>
+<ul>
+<li><strong>Registros de pago de Hotmart.</strong> Los conserva Hotmart según su propia política de privacidad. Para eliminarlos, hay que pedírselo directamente a Hotmart.</li>
+<li><strong>Mensajes en tu WhatsApp.</strong> Los mensajes que quedan en la app de WhatsApp de tu teléfono solo puedes borrarlos tú.</li>
+</ul>
+
+<p>Más detalles sobre cómo tratamos tus datos en la <a href="/privacidad.html">política de privacidad</a>.</p>
+
+<p class="small"><a href="/">← Volver a Wire Down</a> · <a href="#" id="cookie-settings">Preferencias de cookies</a></p>
+</main>
+
+<!-- COOKIE CONSENT (mismo aviso y clave que la home; estilos y lógica en /assets/) -->
+<ConsentBanner />
+<script is:inline src="/assets/wd-consent.js"></script>
+</body>
+</html>

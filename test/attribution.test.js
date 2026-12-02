@@ -405,7 +405,7 @@ test('navegador: last-touch en sessionStorage siempre, aun sin consentimiento', 
 
 // ── Marcado (dist/) ────────────────────────────────────────
 
-const WITH_ATTR = ['index.html', 'test/index.html', 'privacidad.html', '404.html'];
+const WITH_ATTR = ['index.html', 'test/index.html', 'privacidad.html', 'eliminacion-de-datos/index.html', '404.html'];
 
 test('las páginas cargan wd-attribution.js sin defer, después de wd-gtm.js y antes del widget', () => {
   for (const f of WITH_ATTR) {

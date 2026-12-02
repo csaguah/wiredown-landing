@@ -47,7 +47,7 @@ Un clic en un botón de checkout envía **solo** `click_checkout`, nunca `cta_cl
 
 ### Valores de los parámetros
 
-**`page_code`** — se deduce de la URL: `/` → `guia`, `/test/` → `test`, `/gracias.html` → `gracias`, `/privacidad.html` → `privacidad`, `/blog/<slug>/` → `<slug>` (el slug del artículo; el campo `codigo` del frontmatter, `a001`…, no va en `page_code`: se usa como página de entrada en la atribución, ver `attr_entrada`). Un `data-page-code` en `<body>` tiene prioridad: `404.html` usa `data-page-code="404"`, porque GitHub Pages la sirve en cualquier ruta inexistente.
+**`page_code`** — se deduce de la URL: `/` → `guia`, `/test/` → `test`, `/gracias.html` → `gracias`, `/privacidad.html` → `privacidad`, `/eliminacion-de-datos/` → `eliminacion-de-datos`, `/blog/<slug>/` → `<slug>` (el slug del artículo; el campo `codigo` del frontmatter, `a001`…, no va en `page_code`: se usa como página de entrada en la atribución, ver `attr_entrada`). Un `data-page-code` en `<body>` tiene prioridad: `404.html` usa `data-page-code="404"`, porque GitHub Pages la sirve en cualquier ruta inexistente.
 
 **`cta_location`** — atributo `data-cta-location` del elemento o de un ancestro. Si falta: `sin_definir` (revisar el marcado).
 

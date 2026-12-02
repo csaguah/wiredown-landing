@@ -9,7 +9,7 @@ const DIST = path.join(__dirname, '..', 'dist');
 const read = f => fs.readFileSync(path.join(DIST, f), 'utf8');
 const SITE = 'https://wire-down.com';
 
-const INDEXABLE = { 'index.html': `${SITE}/`, 'test/index.html': `${SITE}/test/` };
+const INDEXABLE = { 'index.html': `${SITE}/`, 'test/index.html': `${SITE}/test/`, 'eliminacion-de-datos/index.html': `${SITE}/eliminacion-de-datos/` };
 const NOINDEX = { 'gracias.html': 'noindex, nofollow', 'privacidad.html': 'noindex', '404.html': 'noindex' };
 const PAGES = [...Object.keys(INDEXABLE), ...Object.keys(NOINDEX)];
 
@@ -49,6 +49,7 @@ test('title y description aprobados', () => {
     'test/index.html': 'Test de estrés y tensión en el cuerpo (orientativo) | Wire Down',
     'gracias.html': '¡Gracias! — Wire Down',
     'privacidad.html': 'Política de privacidad — Wire Down',
+    'eliminacion-de-datos/index.html': 'Eliminación de datos — Wire Down',
     '404.html': 'Página no encontrada — Wire Down',
   };
   for (const [f, t] of Object.entries(titles)) assert.deepEqual(all(read(f), /<title>([^<]*)<\/title>/g), [t], f);
@@ -134,10 +135,10 @@ const sitemapUrls = () => {
   });
 };
 
-test('sitemap: / y /test/ (más las páginas del blog publicadas), con barra final', () => {
+test('sitemap: /, /test/ y /eliminacion-de-datos/ (más las páginas del blog publicadas), con barra final', () => {
   // Las URLs del blog aparecen solas cuando se publica un artículo (test/blog.test.js las revisa).
   const urls = sitemapUrls();
-  assert.deepEqual(urls.filter(u => !u.startsWith(`${SITE}/blog/`)).sort(), [`${SITE}/`, `${SITE}/test/`]);
+  assert.deepEqual(urls.filter(u => !u.startsWith(`${SITE}/blog/`)).sort(), [`${SITE}/`, `${SITE}/eliminacion-de-datos/`, `${SITE}/test/`]);
   for (const u of urls) assert.ok(u.endsWith('/'), u);
 });
 
