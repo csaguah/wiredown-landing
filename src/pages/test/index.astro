@@ -1,9 +1,19 @@
 ---
 import ConsentBanner from '../../components/ConsentBanner.astro';
 import SEOHead from '../../components/SEOHead.astro';
+import { getBlog } from '../../lib/blog';
 
 const SITE = 'https://wire-down.com';
-const description = '10 preguntas para reconocer cómo se expresa el estrés en tu cuerpo y por dónde empezar a regularte. Gratis. Orientativo, no es un diagnóstico.';
+const description = '10 preguntas para reconocer cómo se expresa el estrés en tu cuerpo y tu sistema nervioso, y por dónde empezar. Gratis y orientativo; no es un diagnóstico.';
+
+// «Para entender más»: solo enlaza artículos publicados en este build; uno que todavía no se publica
+// se muestra como título en cursiva, igual que en los artículos (CLAUDE.md).
+const blog = await getBlog();
+const publicados = new Set(blog.posts.map(p => p.id));
+const lecturas = [
+  { slug: 'sistema-nervioso-modo-supervivencia', texto: 'Sistema nervioso en modo supervivencia: qué es y por qué no se apaga solo' },
+  { slug: 'donde-guarda-tu-cuerpo-el-estres', texto: 'Dónde se acumula la tensión por estrés: 5 zonas del cuerpo' },
+];
 // WebPage, no MedicalWebPage ni nada que sugiera evaluación clínica.
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -29,7 +39,7 @@ const jsonLd = {
 <!-- Eventos al dataLayer (solo con consentimiento de Analítica y con GTM ya cargado). -->
 <script is:inline src="/assets/wd-events.js" defer></script>
 <!-- Título y descripción fijos: nunca cambian según respuestas o resultado. -->
-<SEOHead title="Test de estrés y tensión en el cuerpo (orientativo) | Wire Down" description={description} path="/test/" jsonLd={jsonLd} />
+<SEOHead title="Test de estrés del sistema nervioso (orientativo) | Wire Down" description={description} path="/test/" jsonLd={jsonLd} />
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -58,6 +68,14 @@ main { flex: 1; width: 100%; max-width: 640px; margin: 0 auto; padding: 40px 20p
 .screen h1 { font-size: clamp(28px, 6vw, 38px); margin-bottom: 16px; }
 .lead { font-size: 17px; color: var(--osc); margin-bottom: 20px; }
 .note { background: var(--dorado-l); border-left: 4px solid var(--dorado); border-radius: 10px; padding: 14px 16px; font-size: 15px; margin-bottom: 20px; }
+/* Texto informativo bajo la tarjeta de inicio */
+.info { margin-top: 36px; padding: 0 6px; }
+.info h2 { font-size: 22px; margin: 26px 0 10px; }
+.info h2:first-child { margin-top: 0; }
+.info p { font-size: 16px; margin-bottom: 12px; }
+.info ul { padding-left: 1.3em; font-size: 16px; }
+.info li + li { margin-top: 8px; }
+.info a { text-decoration: underline; text-underline-offset: 3px; }
 .instruction { font-family: 'Lora', serif; font-style: italic; color: var(--gris); font-size: 17px; margin-bottom: 28px; }
 
 .btn { display: inline-block; font: 600 16px 'DM Sans', sans-serif; padding: 16px 36px; border-radius: 50px; cursor: pointer; text-decoration: none; text-align: center; transition: background .2s, transform .15s; }
@@ -125,11 +143,26 @@ footer a { color: inherit; }
   <!-- 1. INTRO -->
   <section class="screen card" id="screen-intro" data-track-section="test_intro" aria-labelledby="intro-title">
     <p class="eyebrow">Autoevaluación</p>
-    <h1 id="intro-title" tabindex="-1">Test orientativo Wire Down</h1>
+    <h1 id="intro-title" tabindex="-1">Test orientativo: cómo se expresa el estrés en tu cuerpo</h1>
     <p class="lead">Una autoevaluación de 10 preguntas para reconocer tu punto de partida y decidir por dónde empezar. Toma unos 5 minutos.</p>
     <p class="note">Este test fue construido desde la experiencia clínica y el marco de Wire Down. No ha sido validado como instrumento clínico, no es un diagnóstico y no reemplaza la evaluación de un profesional de salud.</p>
     <p class="instruction">Responde pensando en cómo te has sentido durante los últimos 14 días.</p>
     <button type="button" class="btn btn-primary" id="btn-start" data-cta="comenzar_test" data-cta-location="intro">Comenzar</button>
+  </section>
+
+  <!-- Texto estático para quien llega desde buscadores. Solo se ve en la pantalla de inicio: show() lo oculta al empezar. -->
+  <section class="info" id="screen-intro-info" data-track-section="test_info">
+    <h2>Qué evalúa este test</h2>
+    <p>El estrés sostenido no siempre se siente como estrés. Muchas veces aparece en el cuerpo: tensión en el cuello o la mandíbula, cansancio que no se quita durmiendo, respiración corta o dificultad para desconectarse. Estas 10 preguntas te ayudan a reconocer cómo se expresa en tu caso y por dónde conviene empezar.</p>
+    <p>Es una herramienta orientativa: no está validada como instrumento clínico, no entrega un diagnóstico y no reemplaza la evaluación de un profesional de salud.</p>
+    <h2>Para entender más</h2>
+    <ul>
+      {lecturas.map(l => (
+        <li>{publicados.has(l.slug)
+          ? <a href={`/blog/${l.slug}/`} data-cta="ver_articulo" data-cta-location="test_intro">{l.texto}</a>
+          : <em>{l.texto}</em>}</li>
+      ))}
+    </ul>
   </section>
 
   <!-- 2. PREGUNTAS -->
@@ -231,6 +264,7 @@ footer a { color: inherit; }
 
   function show(name, focusEl) {
     Object.keys(screens).forEach(function (k) { screens[k].hidden = (k !== name); });
+    $('screen-intro-info').hidden = (name !== 'intro');
     window.scrollTo(0, 0);
     if (focusEl) focusEl.focus();
   }

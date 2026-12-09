@@ -62,6 +62,7 @@ Un clic en un botón de checkout envía **solo** `click_checkout`, nunca `cta_cl
 | `/` | «Ver todos los artículos» en «Del blog» | `ver_blog` | `home_blog` |
 | `/` | Enlace «Blog» del pie (solo si hay artículos publicados) | `ver_blog` | `footer` |
 | `/test/` | «Comenzar» | `comenzar_test` | `intro` |
+| `/test/` | Enlace a un artículo en «Para entender más» (solo artículos publicados) | `ver_articulo` | `test_intro` |
 | `/test/` | «Conocer la guía Wire Down» | `ver_guia` | `resultado` |
 | `/test/` | «Volver a hacer el test» | `repetir_test` | `resultado` |
 | 404 | «Hacer el test orientativo» | `hacer_test` | `404` |

@@ -11,3 +11,9 @@ export const CATEGORY_LABELS = {
 } as const;
 
 export type Category = keyof typeof CATEGORY_LABELS;
+
+// Párrafo introductorio opcional bajo el H1 de /blog/categoria/<categoria>/. Una categoría sin entrada
+// aquí se muestra sin párrafo.
+export const CATEGORY_INTROS: Partial<Record<Category, string>> = {
+  'regulacion-nerviosa': 'Artículos sobre cómo funciona la regulación del sistema nervioso: qué pasa en el cuerpo cuando la alerta no se apaga y qué tipo de señales lo ayudan a volver a la calma.',
+};
