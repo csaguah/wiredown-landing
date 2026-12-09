@@ -4,7 +4,7 @@ title: "Sistema nervioso en modo supervivencia: qué es, cómo se siente y por q
 slug: "sistema-nervioso-modo-supervivencia"
 description: "Qué significa que tu sistema nervioso esté en modo supervivencia, por qué no se apaga con descansar y qué tipo de señales sí entiende para empezar a salir de la alerta."
 seoTitle: "Sistema nervioso en modo supervivencia: por qué no se apaga"
-seoDescription: "Qué es el modo supervivencia del sistema nervioso, por qué no se apaga con descansar y qué señales necesita tu cuerpo para salir de la alerta."
+seoDescription: "Qué significa estar en modo supervivencia, por qué el sistema nervioso no se apaga con descansar y qué señales necesita para salir de la alerta."
 publishDate: 2026-11-22
 draft: false
 author: "Wire Down"
@@ -31,7 +31,7 @@ Si te reconoces aquí, es probable que no te falte voluntad ni disciplina. Lo m�
 
 Este artículo explica qué es ese estado, por qué se queda encendido, cómo suele notarse en el cuerpo y qué tipo de señales necesita tu sistema nervioso para empezar a soltar la guardia.
 
-## Qué es el modo supervivencia
+## Qué significa que el sistema nervioso esté en modo supervivencia
 
 Tu **sistema nervioso autónomo** regula todo lo que el cuerpo hace sin que tú lo pienses: el ritmo del corazón, la respiración, la digestión, la presión arterial, el tono de los músculos. Su trabajo de fondo es responder una sola pregunta, una y otra vez: *¿estoy a salvo o estoy en peligro?*
 
@@ -91,7 +91,7 @@ Si el sistema nervioso decide por neurocepción, a partir de lo que lee en el cu
 
 Lo que sí le llega son **señales de seguridad**: información concreta, que entra por el cuerpo, de que el peligro que está esperando no está aquí. No son trucos de relajación ni pensamientos positivos. Son datos en el único formato que la neurocepción sabe leer.
 
-## Qué tipo de señales entiende tu sistema nervioso
+## Cómo apagar el modo supervivencia: las señales que entiende tu sistema nervioso
 
 Las señales de seguridad llegan, en general, por cuatro vías. Conocerlas te ayuda a entender por qué algunas cosas te calman y otras no.
 
@@ -110,6 +110,20 @@ Ninguna de estas vías funciona como un interruptor. Lo que cambia el patrón es
 Saber qué es el modo supervivencia ya cambia algo: deja de parecer que el cuerpo te está fallando y empieza a tener sentido. Muchas personas sienten alivio solo con eso.
 
 Pero salir de la alerta crónica requiere algo más que entenderla. Requiere práctica, y sobre todo una secuencia: qué hacer primero, cómo progresar, qué vía priorizar según cómo se exprese el modo supervivencia en ti. Una técnica suelta, sacada de internet y probada un par de veces, rara vez alcanza para cambiar un patrón que lleva años instalado.
+
+## Preguntas frecuentes
+
+### ¿Qué significa estar en modo supervivencia?
+
+Significa que el sistema nervioso sigue leyendo peligro aunque no haya una amenaza presente, y mantiene al cuerpo preparado para defenderse: tensión muscular, respiración corta, sueño liviano o un cansancio que no se va.
+
+### ¿Cómo se apaga el modo supervivencia?
+
+No se apaga con una decisión ni solo con descanso. El sistema nervioso baja la guardia cuando recibe, de forma repetida, señales de seguridad que entran por el cuerpo: el ritmo de la respiración, el movimiento, el contacto y el entorno. Es un aprendizaje, y se construye con práctica sostenida más que con una técnica aislada.
+
+### ¿Cuánto tiempo toma salir del modo supervivencia?
+
+No hay un plazo fijo. Depende de cuánto tiempo lleva instalado el patrón y de cuántas fuentes de estrés siguen activas. Si los síntomas no ceden después de varias semanas, empeoran o interfieren con la vida diaria, conviene una evaluación presencial.
 
 ## Cuándo consultar en forma presencial
 

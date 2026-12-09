@@ -46,7 +46,7 @@ test('gracias, privacidad y 404 conservan su noindex y no declaran canonical ni 
 test('title y description aprobados', () => {
   const titles = {
     'index.html': 'Dolor y tensión asociados al estrés: guía práctica | Wire Down',
-    'test/index.html': 'Test de estrés y tensión en el cuerpo (orientativo) | Wire Down',
+    'test/index.html': 'Test de estrés del sistema nervioso (orientativo) | Wire Down',
     'gracias.html': '¡Gracias! — Wire Down',
     'privacidad.html': 'Política de privacidad — Wire Down',
     'eliminacion-de-datos/index.html': 'Eliminación de datos — Wire Down',
@@ -56,7 +56,7 @@ test('title y description aprobados', () => {
   assert.deepEqual(meta(read('index.html'), 'name', 'description'),
     ['Herramientas simples para regular tu sistema nervioso cuando el estrés se instala en el cuerpo como dolor o tensión. Ebook, Bitácora y test orientativo.']);
   assert.deepEqual(meta(read('test/index.html'), 'name', 'description'),
-    ['10 preguntas para reconocer cómo se expresa el estrés en tu cuerpo y por dónde empezar a regularte. Gratis. Orientativo, no es un diagnóstico.']);
+    ['10 preguntas para reconocer cómo se expresa el estrés en tu cuerpo y tu sistema nervioso, y por dónde empezar. Gratis y orientativo; no es un diagnóstico.']);
 });
 
 // ── Open Graph y Twitter ───────────────────────────────────

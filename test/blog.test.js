@@ -249,8 +249,16 @@ test('producción (dist/): solo se generan los artículos publicados hoy; la hom
   }
   // Ningún enlace de la home apunta a un artículo no publicado.
   for (const a of arts.filter(x => !x.published)) assert.ok(!home.includes(`href="/blog/${a.slug}/"`), `${a.slug} enlazado desde la home`);
-  for (const f of ['test/index.html', 'gracias.html', 'privacidad.html', 'eliminacion-de-datos/index.html', '404.html']) {
+  for (const f of ['gracias.html', 'privacidad.html', 'eliminacion-de-datos/index.html', '404.html']) {
     assert.ok(!/href="[^"]*\/blog/.test(fs.readFileSync(path.join(DIST, f), 'utf8')), `${f}: enlace al blog`);
+  }
+  // /test/ («Para entender más») enlaza solo a artículos publicados, con su medición.
+  const testHtml = fs.readFileSync(path.join(DIST, 'test/index.html'), 'utf8');
+  const pubSlugs = new Set(pub.map(a => a.slug));
+  for (const tag of testHtml.match(/<a\b[^>]*href="[^"]*\/blog[^"]*"[^>]*>/g) || []) {
+    const slug = (tag.match(/href="\/blog\/([^/"]+)\/"/) || [])[1];
+    assert.ok(slug && pubSlugs.has(slug), `test/index.html enlaza a un artículo no publicado: ${tag}`);
+    assert.ok(tag.includes('data-cta="ver_articulo" data-cta-location="test_intro"'), `sin medición: ${tag}`);
   }
 });
 

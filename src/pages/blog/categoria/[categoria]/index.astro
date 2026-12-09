@@ -2,7 +2,7 @@
 // /blog/categoria/<categoria>/ — solo para categorías con artículos publicados.
 import BlogBase from '../../../../layouts/BlogBase.astro';
 import PostList from '../../../../components/PostList.astro';
-import { CATEGORY_LABELS, type Category } from '../../../../data/categories';
+import { CATEGORY_INTROS, CATEGORY_LABELS, type Category } from '../../../../data/categories';
 import { getBlog } from '../../../../lib/blog';
 
 export async function getStaticPaths() {
@@ -12,6 +12,7 @@ export async function getStaticPaths() {
 
 const categoria = Astro.params.categoria as Category;
 const label = CATEGORY_LABELS[categoria];
+const intro = CATEGORY_INTROS[categoria];
 const blog = await getBlog();
 const posts = blog.posts.filter(p => p.data.category === categoria);
 ---
@@ -23,6 +24,7 @@ const posts = blog.posts.filter(p => p.data.category === categoria);
   <style is:inline slot="head">
 .blog-head { margin-bottom: 28px; }
 .blog-head h1 { font-size: clamp(28px, 6vw, 38px); }
+.blog-head .intro { margin-top: 12px; font-size: 17px; color: var(--gris); max-width: 620px; }
   </style>
   <nav class="crumbs" aria-label="Ruta de navegación">
     <a href="/">Inicio</a><span aria-hidden="true">›</span><a href="/blog/">Blog</a>
@@ -31,6 +33,7 @@ const posts = blog.posts.filter(p => p.data.category === categoria);
     <div class="blog-head">
       <p class="eyebrow">Categoría</p>
       <h1>{label}</h1>
+      {intro && <p class="intro">{intro}</p>}
     </div>
     <PostList posts={posts} reasons={blog.reasons} />
   </section>
